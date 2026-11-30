@@ -34,6 +34,13 @@ export async function encerrarSolicitacao(fd: FormData) {
   volta(id, error ? msgErro(error) : undefined);
 }
 
+export async function vincularManutencao(fd: FormData) {
+  const id = String(fd.get("solicitacao_id"));
+  const manutencao = String(fd.get("manutencao_id") ?? "") || null;
+  const { error } = await (await createServerClient()).from("solicitacoes").update({ manutencao_id: manutencao }).eq("id", id);
+  volta(id, error ? msgErro(error) : undefined);
+}
+
 export async function reabrirSolicitacao(fd: FormData) {
   const id = String(fd.get("solicitacao_id"));
   const { error } = await (await createServerClient()).from("solicitacoes").update({ encerrada_em: null }).eq("id", id);

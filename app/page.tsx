@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase/server";
-import { STATUS_TAG, fmtData } from "@/lib/format";
+import { STATUS_MANUT, STATUS_TAG, fmtData, fmtHoras } from "@/lib/format";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
   const supabase = await createServerClient();
   const termo = q.trim();
   const { data: achados } = termo ? await supabase.rpc("buscar_demandas", { q: termo }) : { data: [] as { tipo: string; id: string; titulo: string; status: string; resumo: string }[] };
+  const [{ data: paradas }, { data: vm }] = await Promise.all([
+    supabase.from("manutencoes").select("id, titulo, equipamentos(nome)").is("parada_fim", null).not("parada_inicio", "is", null),
+    supabase.from("v_manutencoes").select("id, tempo_parado_horas"),
+  ]);
+  const horas = new Map((vm ?? []).map((x) => [x.id, x.tempo_parado_horas]));
   const [{ data: pend }, { data: vs }] = await Promise.all([
     supabase.from("solicitacoes").select("id, origem, referencia, data_solicitacao").is("encerrada_em", null).order("data_solicitacao"),
     supabase.from("v_solicitacoes").select("id, status, ultimo_followup"),
@@ -20,15 +25,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         <section>
           <h2>Resultados</h2>
           {(achados ?? []).length === 0 && <p>Nada encontrado para “{termo}”.</p>}
-          {((achados ?? []) as { id: string; titulo: string; status: string; resumo: string }[]).map((a) => (
-            <div className="card" key={a.id}>
-              <Link href={`/compras/${a.id}`}><strong>{a.titulo}</strong></Link> <span className="tag">{STATUS_TAG[a.status]}</span>
-              <div>{a.resumo}</div>
-              <Link href={`/compras/${a.id}`}>Ver contexto completo</Link>
-            </div>
-          ))}
+          {((achados ?? []) as { tipo: string; id: string; titulo: string; status: string | null; resumo: string }[]).map((a) => {
+            const href = a.tipo === "manutencao" ? `/manutencao/${a.id}` : a.tipo === "fornecedor" ? `/fornecedores/${a.id}` : `/compras/${a.id}`;
+            const rotulo = a.tipo === "manutencao" ? "Manutenção" : a.tipo === "fornecedor" ? "Fornecedor" : "Compra";
+            const tag = a.status ? (a.tipo === "manutencao" ? STATUS_MANUT[a.status] : STATUS_TAG[a.status]) : null;
+            return (
+              <div className="card" key={a.tipo + a.id}>
+                <span className="apoio">{rotulo}</span> · <Link href={href}><strong>{a.titulo}</strong></Link> {tag && <span className="tag">{tag}</span>}
+                <div>{a.resumo}</div>
+                <Link href={href}>Ver contexto completo</Link>
+              </div>
+            );
+          })}
         </section>
       )}
+      <h2>Paradas em andamento</h2>
+      {(paradas ?? []).length === 0 && <p className="apoio">Nenhum equipamento parado registrado.</p>}
+      {((paradas ?? []) as unknown as { id: string; titulo: string; equipamentos: { nome: string } | null }[]).map((p) => (
+        <div className="card" key={p.id}><Link href={`/manutencao/${p.id}`}>{p.equipamentos?.nome} · {p.titulo}</Link> — parado há {fmtHoras(horas.get(p.id))}</div>
+      ))}
       <h2>Pendências de compras</h2>
       {abertas.length === 0 && <p>Nenhuma solicitação pendente.</p>}
       {abertas.map((p) => {

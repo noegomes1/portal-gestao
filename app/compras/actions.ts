@@ -21,7 +21,7 @@ export async function criarSolicitacao(_: Estado, fd: FormData): Promise<Estado>
   const { data, error } = await supabase.rpc("criar_solicitacao", {
     p: {
       origem: String(fd.get("origem")), referencia, descricao: String(fd.get("descricao") ?? ""),
-      data_solicitacao: String(fd.get("data_solicitacao")), categoria_id: String(fd.get("categoria_id") ?? ""),
+      data_solicitacao: String(fd.get("data_solicitacao")), categoria_id: String(fd.get("categoria_id") ?? ""), manutencao_id: String(fd.get("manutencao_id") ?? ""),
       observacoes: String(fd.get("observacoes") ?? ""), itens,
     },
   });

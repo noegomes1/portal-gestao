@@ -2,7 +2,7 @@
 import { useActionState, useState } from "react";
 import { criarSolicitacao, type Estado } from "../actions";
 
-export default function NovaForm({ categorias, hoje }: { categorias: { id: string; nome: string }[]; hoje: string }) {
+export default function NovaForm({ categorias, manutencoes, hoje }: { categorias: { id: string; nome: string }[]; manutencoes: { id: string; titulo: string; equipamento: string }[]; hoje: string }) {
   const [estado, acao, pendente] = useActionState<Estado, FormData>(criarSolicitacao, {});
   const [linhas, setLinhas] = useState([0]);
   const [prox, setProx] = useState(1);
@@ -18,6 +18,9 @@ export default function NovaForm({ categorias, hoje }: { categorias: { id: strin
             <select id="categoria_id" name="categoria_id"><option value="">Sem classificação</option>
               {categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select></div>
         </div>
+        <label htmlFor="manutencao_id">Ligar a uma manutenção em aberto (opcional)</label>
+        <select id="manutencao_id" name="manutencao_id" defaultValue=""><option value="">Sem vínculo</option>
+          {manutencoes.map((m) => <option key={m.id} value={m.id}>{m.equipamento} · {m.titulo}</option>)}</select>
         <label htmlFor="descricao">Descrição (opcional)</label><input id="descricao" name="descricao" style={{ width: "100%" }} />
       </div>
       <div className="card">
