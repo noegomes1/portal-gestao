@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase/server";
-import { STATUS, fmtData } from "@/lib/format";
+import { STATUS, STATUS_TAG, fmtData } from "@/lib/format";
 import { listarCategorias } from "@/app/categorias/actions";
 
 export default async function Lista({ searchParams }: { searchParams: Promise<{ status?: string; origem?: string; categoria?: string }> }) {
@@ -28,7 +28,7 @@ export default async function Lista({ searchParams }: { searchParams: Promise<{ 
         <thead><tr><th>Origem</th><th>Referência</th><th>Solicitada em</th><th>Status</th><th>Último follow-up</th></tr></thead>
         <tbody>{linhas.map((s) => (
           <tr key={s.id}><td>{s.origem === "erp" ? "ERP" : "E-mail"}</td><td><Link href={`/compras/${s.id}`}>{s.referencia}</Link></td>
-            <td>{fmtData(s.data_solicitacao)}</td><td>{STATUS[st.get(s.id)?.status ?? "aberta"]}</td><td>{fmtData(st.get(s.id)?.ultimo_followup)}</td></tr>
+            <td>{fmtData(s.data_solicitacao)}</td><td><span className="tag">{STATUS_TAG[st.get(s.id)?.status ?? "aberta"]}</span></td><td>{fmtData(st.get(s.id)?.ultimo_followup)}</td></tr>
         ))}</tbody>
       </table>
     </>

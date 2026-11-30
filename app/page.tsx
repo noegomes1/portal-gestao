@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase/server";
-import { STATUS, fmtData } from "@/lib/format";
+import { STATUS_TAG, fmtData } from "@/lib/format";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
@@ -22,7 +22,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
           {(achados ?? []).length === 0 && <p>Nada encontrado para “{termo}”.</p>}
           {((achados ?? []) as { id: string; titulo: string; status: string; resumo: string }[]).map((a) => (
             <div className="card" key={a.id}>
-              <Link href={`/compras/${a.id}`}><strong>{a.titulo}</strong></Link> <span className="tag">{STATUS[a.status]}</span>
+              <Link href={`/compras/${a.id}`}><strong>{a.titulo}</strong></Link> <span className="tag">{STATUS_TAG[a.status]}</span>
               <div>{a.resumo}</div>
               <Link href={`/compras/${a.id}`}>Ver contexto completo</Link>
             </div>
@@ -33,7 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
       {abertas.length === 0 && <p>Nenhuma solicitação pendente.</p>}
       {abertas.map((p) => {
         const v = st.get(p.id);
-        return <div className="card" key={p.id}><Link href={`/compras/${p.id}`}>{p.origem === "erp" ? "ERP" : "E-mail"} · {p.referencia}</Link> — desde {fmtData(p.data_solicitacao)} · {STATUS[v?.status ?? "aberta"]} · último follow-up {fmtData(v?.ultimo_followup)}</div>;
+        return <div className="card" key={p.id}><Link href={`/compras/${p.id}`}>{p.origem === "erp" ? "ERP" : "E-mail"} · {p.referencia}</Link> — desde {fmtData(p.data_solicitacao)} · {STATUS_TAG[v?.status ?? "aberta"]} · último follow-up {fmtData(v?.ultimo_followup)}</div>;
       })}
     </>
   );

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { createServerClient } from "@/lib/supabase/server";
-import { STATUS, fmtData, hoje } from "@/lib/format";
+import { STATUS_TAG, fmtData, hoje } from "@/lib/format";
 import { encerrarSolicitacao, reabrirSolicitacao, registrarFollowup, registrarRecebimento } from "./actions";
 
 export default async function Detalhe({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ erro?: string }> }) {
@@ -18,7 +18,7 @@ export default async function Detalhe({ params, searchParams }: { params: Promis
   const saldo = new Map((saldos ?? []).map((x) => [x.item_id, x]));
   return (
     <>
-      <h1>{s.origem === "erp" ? "ERP" : "E-mail"} · {s.referencia} <span className="tag">{STATUS[v?.status ?? "aberta"]}</span></h1>
+      <h1>{s.origem === "erp" ? "ERP" : "E-mail"} · {s.referencia} <span className="tag">{STATUS_TAG[v?.status ?? "aberta"]}</span></h1>
       <p>Solicitada em {fmtData(s.data_solicitacao)} · Destino: {s.categorias?.nome ?? "sem classificação"}
         {s.descricao ? ` · ${s.descricao}` : ""}</p>
       <p>Lead time até o 1º recebimento: {v?.lead_time_primeiro_dias ?? "—"} dia(s) · até o recebimento total: {v?.lead_time_total_dias ?? "—"} dia(s)</p>

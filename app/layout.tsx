@@ -1,21 +1,25 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Image from "next/image";
+import { createServerClient } from "@/lib/supabase/server";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
-export const metadata = { title: "Portal de Gestão" };
+export const metadata = { title: "EON · Portal de Gestão" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const supabase = await createServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
   return (
     <html lang="pt-BR">
       <body>
-        <nav>
-          <Link href="/">Início</Link>
-          <Link href="/compras">Compras</Link>
-          <Link href="/compras/nova">Nova solicitação</Link>
-          <Link href="/categorias">Categorias</Link>
-          <a href="/api/export">Exportar dados</a>
-          <form action="/logout" method="post" style={{ marginLeft: "auto" }}><button>Sair</button></form>
-        </nav>
+        {user && (
+          <header className="topo">
+            <div className="interno">
+              <Image src="/eon-logo.png" alt="EON Digital Solutions" width={712} height={325} priority />
+              <Nav />
+            </div>
+          </header>
+        )}
         <main>{children}</main>
       </body>
     </html>
