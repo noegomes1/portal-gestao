@@ -13,6 +13,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/compras">Compras</Link>
           <Link href="/compras/nova">Nova solicitação</Link>
           <Link href="/categorias">Categorias</Link>
+          <a href="/api/export">Exportar dados</a>
           <form action="/logout" method="post" style={{ marginLeft: "auto" }}><button>Sair</button></form>
         </nav>
         <main>{children}</main>
