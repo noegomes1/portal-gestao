@@ -1,0 +1,15 @@
+:root { font-family: system-ui, sans-serif; color: #1a1a1a; }
+body { margin: 0; background: #f6f7f9; }
+nav { display: flex; gap: 16px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #e3e5e8; align-items: center; }
+nav a { color: #1a1a1a; text-decoration: none; font-weight: 500; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+input, select, textarea, button { font: inherit; padding: 8px 10px; border: 1px solid #c9ccd1; border-radius: 6px; background: #fff; }
+button { cursor: pointer; background: #1f5eff; color: #fff; border-color: #1f5eff; }
+button.sec { background: #fff; color: #1a1a1a; border-color: #c9ccd1; }
+.card { background: #fff; border: 1px solid #e3e5e8; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+.erro { color: #b00020; margin: 8px 0; }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef1f6; }
+table { width: 100%; border-collapse: collapse; } td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eceef1; }
+label { display: block; margin: 8px 0 4px; font-size: 14px; }
+.busca { width: 100%; font-size: 18px; padding: 14px; box-sizing: border-box; }
+.linha { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
