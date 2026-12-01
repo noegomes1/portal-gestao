@@ -44,23 +44,31 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
           })}
         </section>
       )}
+      <div className="paineis">
+      <section className="painel">
       <h2>Paradas em andamento</h2>
       {(paradas ?? []).length === 0 && <p className="apoio">Nenhum equipamento parado registrado.</p>}
       {((paradas ?? []) as unknown as { id: string; titulo: string; equipamentos: { nome: string } | null }[]).map((p) => (
         <div className="card" key={p.id}><Link href={`/manutencao/${p.id}`}>{p.equipamentos?.nome} · {p.titulo}</Link> — parado há {fmtHoras(horas.get(p.id))}</div>
       ))}
+      </section>
+      <section className="painel">
       <h2>Tarefas e prazos</h2>
       {(tars ?? []).length === 0 && <p className="apoio">Nenhuma tarefa aberta.</p>}
       {(tars ?? []).map((t) => {
         const v = pt.get(t.id);
         return <div className="card" key={t.id}><Link href={`/tarefas/${t.id}`}>{t.titulo}</Link> — prazo {fmtData(t.prazo)} · {STATUS_TAREFA[t.status]}{v && v.n_subacoes > 0 ? ` · ${v.n_concluidas}/${v.n_subacoes} subações` : ""}{(v?.atrasada || v?.subacao_atrasada) && <> · <span className="tag">⚠ Atrasada</span></>}</div>;
       })}
+      </section>
+      <section className="painel">
       <h2>Pendências de compras</h2>
       {abertas.length === 0 && <p>Nenhuma solicitação pendente.</p>}
       {abertas.map((p) => {
         const v = st.get(p.id);
         return <div className="card" key={p.id}><Link href={`/compras/${p.id}`}>{p.origem === "erp" ? "ERP" : "E-mail"} · {p.referencia}</Link> — desde {fmtData(p.data_solicitacao)} · {STATUS_TAG[v?.status ?? "aberta"]} · último follow-up {fmtData(v?.ultimo_followup)}</div>;
       })}
+      </section>
+      </div>
     </>
   );
 }

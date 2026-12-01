@@ -13,15 +13,12 @@ export default async function Tarefas({ searchParams }: { searchParams: Promise<
   else if (status in STATUS_TAREFA) q = q.eq("status", status);
   const [{ data }, { data: vt }] = await Promise.all([q, supabase.from("v_tarefas").select("*")]);
   const prog = new Map((vt ?? []).map((x) => [x.id, x]));
-  const filtros: [string, string][] = [["abertas", "Abertas"], ["a_fazer", "A fazer"], ["em_andamento", "Em andamento"], ["concluida", "Concluídas"], ["todas", "Todas"]];
   return (
     <>
       <h1>Tarefas</h1>
       {erro && <p className="erro" role="alert">{erro}</p>}
-      <nav aria-label="Filtro de status" className="linha" style={{ marginBottom: 12 }}>
-        {filtros.map(([v, r]) => <Link key={v} href={`/tarefas?status=${v}`} className="tag" aria-current={status === v ? "true" : undefined} style={status === v ? { borderColor: "var(--eon-action)" } : undefined}>{r}</Link>)}
-      </nav>
       {((data ?? []) as Tarefa[]).length === 0 && <p>Nenhuma tarefa neste filtro.</p>}
+      <div className="grade">
       {((data ?? []) as Tarefa[]).map((t) => {
         const p = prog.get(t.id);
         const atrasada = p?.atrasada || p?.subacao_atrasada;
@@ -35,6 +32,7 @@ export default async function Tarefas({ searchParams }: { searchParams: Promise<
           </div>
         );
       })}
+      </div>
       <h2>Nova tarefa</h2>
       <form action={criarTarefa} className="card linha">
         <div><label htmlFor="titulo">Título</label><input id="titulo" name="titulo" size={40} required /></div>
