@@ -56,7 +56,6 @@ export default function Shell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="rodape-lateral">
-          <a href="/api/export" title="Exportar dados"><Icone.exportar /><span>Exportar dados</span></a>
           <form action="/logout" method="post"><button className="link-menu" title="Sair"><Icone.sair /><span>Sair</span></button></form>
         </div>
       </aside>
