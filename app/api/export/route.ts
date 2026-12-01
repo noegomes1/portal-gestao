@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 
-const TABELAS = ["categorias", "solicitacoes", "itens", "recebimentos", "followups"] as const;
+const TABELAS = ["categorias", "solicitacoes", "itens", "recebimentos", "followups", "equipamentos", "manutencoes", "manutencao_log", "fornecedores", "fornecedor_servicos", "fornecedor_equipamentos", "tarefas", "subacoes"] as const;
 
 export async function GET() {
   const supabase = await createServerClient();

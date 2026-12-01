@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/", rotulo: "Início" },
   { href: "/compras", rotulo: "Compras" },
   { href: "/compras/nova", rotulo: "Nova solicitação" },
+  { href: "/tarefas", rotulo: "Tarefas" },
   { href: "/manutencao", rotulo: "Manutenção" },
   { href: "/equipamentos", rotulo: "Equipamentos" },
   { href: "/fornecedores", rotulo: "Fornecedores" },

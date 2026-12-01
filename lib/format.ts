@@ -31,3 +31,6 @@ export function msgErroBanco(e: { message?: string } | null | undefined) {
   if (m.includes("fornecedor_equipamentos_pkey")) return "Este equipamento já está vinculado ao fornecedor.";
   return msgErro(e);
 }
+
+export const STATUS_TAREFA: Record<string, string> = { a_fazer: "○ A fazer", em_andamento: "◐ Em andamento", concluida: "✓ Concluída" };
+export const PRIORIDADE: Record<string, string> = { baixa: "Baixa", media: "Média", alta: "Alta" };
